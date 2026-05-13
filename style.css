@@ -1,0 +1,478 @@
+/* ===== VARIABLES CSS ===== */
+:root {
+    --primario: #1a3a6b;
+    --secundario: #2e86de;
+    --acento: #f39c12;
+    --fondo: #f0f4f8;
+    --blanco: #ffffff;
+    --texto: #2c3e50;
+    --gris: #7f8c8d;
+    --borde: #dce3ea;
+    --excelente: #27ae60;
+    --muybueno: #2980b9;
+    --bueno: #f39c12;
+    --proceso: #e74c3c;
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.10);
+    --radio: 10px;
+    --transicion: 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, var(--primario), var(--secundario));
+    color: var(--blanco);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--sombra);
+}
+
+header .logo {
+    font-size: 2.2rem;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* ===== NAV ===== */
+nav {
+    background: var(--primario);
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.80);
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: var(--transicion);
+}
+
+nav a:hover,
+nav a.activo {
+    color: var(--blanco);
+    border-bottom-color: var(--acento);
+}
+
+/* ===== MAIN ===== */
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* ===== ESTADÍSTICAS ===== */
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-stat {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--secundario);
+    transition: transform var(--transicion);
+}
+
+.tarjeta-stat:hover {
+    transform: translateY(-4px);
+}
+
+.tarjeta-stat .numero {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secundario);
+}
+
+.tarjeta-stat .etiqueta {
+    font-size: 0.82rem;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+/* ===== SECCIONES ===== */
+.seccion {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 28px;
+}
+
+.seccion h2 {
+    font-size: 1.15rem;
+    color: var(--primario);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--borde);
+}
+
+/* ===== FORMULARIO ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-grupo.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+input,
+select,
+textarea {
+    padding: 10px 14px;
+    border: 1.5px solid var(--borde);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--texto);
+    background: var(--fondo);
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--secundario);
+    box-shadow: 0 0 0 3px rgba(46, 134, 222, 0.15);
+}
+
+.error-msg {
+    font-size: 0.78rem;
+    color: var(--proceso);
+    display: none;
+}
+
+.error-msg.visible {
+    display: block;
+}
+
+/* ===== BOTONES ===== */
+.botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primario {
+    background: var(--secundario);
+    color: var(--blanco);
+}
+
+.btn-primario:hover {
+    background: #1a6fba;
+}
+
+.btn-peligro {
+    background: var(--proceso);
+    color: var(--blanco);
+}
+
+.btn-peligro:hover {
+    background: #c0392b;
+}
+
+.btn-gris {
+    background: var(--borde);
+    color: var(--texto);
+}
+
+.btn-gris:hover {
+    background: #c8d0d8;
+}
+
+/* ===== FILTROS ===== */
+.filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+.filtros .form-grupo {
+    flex: 1;
+    min-width: 160px;
+}
+
+.filtros input,
+.filtros select {
+    background: var(--blanco);
+}
+
+/* ===== TABLA ===== */
+.tabla-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+thead tr {
+    background: var(--primario);
+    color: var(--blanco);
+}
+
+thead th {
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--borde);
+    transition: background var(--transicion);
+}
+
+tbody tr:hover {
+    background: #eaf3fb;
+}
+
+tbody td {
+    padding: 11px 14px;
+    vertical-align: middle;
+}
+
+.sin-proyectos {
+    text-align: center;
+    color: var(--gris);
+    padding: 32px;
+    font-style: italic;
+}
+
+/* ===== BADGES ===== */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blanco);
+}
+
+.badge-excelente {
+    background: var(--excelente);
+}
+
+.badge-muybueno {
+    background: var(--muybueno);
+}
+
+.badge-bueno {
+    background: var(--bueno);
+}
+
+.badge-proceso {
+    background: var(--proceso);
+}
+
+/* ===== BOTONES TABLA ===== */
+.btn-tabla {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: opacity var(--transicion);
+    margin-right: 4px;
+}
+
+.btn-tabla:hover {
+    opacity: 0.8;
+}
+
+.btn-ver {
+    background: var(--secundario);
+    color: var(--blanco);
+}
+
+.btn-eliminar {
+    background: var(--proceso);
+    color: var(--blanco);
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.abierto {
+    display: flex;
+}
+
+.modal {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 32px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--gris);
+    transition: color var(--transicion);
+}
+
+.modal-cerrar:hover {
+    color: var(--proceso);
+}
+
+.modal h3 {
+    color: var(--primario);
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+}
+
+.modal-campo {
+    margin-bottom: 14px;
+}
+
+.etiqueta-modal {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.valor-modal {
+    font-size: 0.95rem;
+    color: var(--texto);
+    margin-top: 3px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--primario);
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    padding: 18px;
+    font-size: 0.85rem;
+}
+
+footer span {
+    color: var(--acento);
+    font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

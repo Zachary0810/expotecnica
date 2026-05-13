@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExpoTécnica Digital 2026</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== ENCABEZADO ===== -->
+    <header>
+        <div class="logo">🎓</div>
+        <div>
+            <h1>ExpoTécnica Digital 2026</h1>
+            <p>Sistema de control de proyectos estudiantiles</p>
+        </div>
+    </header>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <nav>
+        <a href="#registro" class="activo">📝 Registrar</a>
+        <a href="#proyectos">📋 Proyectos</a>
+        <a href="#estadisticas">📊 Estadísticas</a>
+    </nav>
+
+    <main>
+
+        <!-- ===== ESTADÍSTICAS ===== -->
+        <section class="estadisticas" id="estadisticas">
+            <div class="tarjeta-stat">
+                <div class="numero" id="stat-total">0</div>
+                <div class="etiqueta">Total de proyectos</div>
+            </div>
+            <div class="tarjeta-stat">
+                <div class="numero" id="stat-promedio">0.0</div>
+                <div class="etiqueta">Promedio de puntajes</div>
+            </div>
+            <div class="tarjeta-stat">
+                <div class="numero" id="stat-excelente">0</div>
+                <div class="etiqueta">Excelente (90-100)</div>
+            </div>
+            <div class="tarjeta-stat">
+                <div class="numero" id="stat-proceso">0</div>
+                <div class="etiqueta">En proceso (&lt;70)</div>
+            </div>
+        </section>
+
+        <!-- ===== FORMULARIO ===== -->
+        <section class="seccion" id="registro">
+            <h2>📝 Registrar nuevo proyecto</h2>
+            <div class="form-grid">
+
+                <div class="form-grupo">
+                    <label for="nombre">Nombre del proyecto *</label>
+                    <input type="text" id="nombre" placeholder="Ej: Sistema de riego automatizado" />
+                    <span class="error-msg" id="err-nombre">Campo obligatorio</span>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="integrantes">Integrantes *</label>
+                    <input type="text" id="integrantes" placeholder="Ej: Ana López, Carlos Mora" />
+                    <span class="error-msg" id="err-integrantes">Campo obligatorio</span>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="especialidad">Especialidad *</label>
+                    <select id="especialidad">
+                        <option value="">-- Seleccione --</option>
+                        <option>Informática</option>
+                        <option>Electrónica</option>
+                        <option>Mecánica</option>
+                        <option>Agropecuaria</option>
+                        <option>Construcción</option>
+                        <option>Turismo</option>
+                    </select>
+                    <span class="error-msg" id="err-especialidad">Seleccione una especialidad</span>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="categoria">Categoría *</label>
+                    <select id="categoria">
+                        <option value="">-- Seleccione --</option>
+                        <option>Tecnología</option>
+                        <option>Ciencias</option>
+                        <option>Arte y Diseño</option>
+                        <option>Medio Ambiente</option>
+                        <option>Innovación Social</option>
+                    </select>
+                    <span class="error-msg" id="err-categoria">Seleccione una categoría</span>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="estado">Estado *</label>
+                    <select id="estado">
+                        <option value="">-- Seleccione --</option>
+                        <option>En desarrollo</option>
+                        <option>Finalizado</option>
+                        <option>En revisión</option>
+                    </select>
+                    <span class="error-msg" id="err-estado">Seleccione un estado</span>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="puntaje">Puntaje (0 - 100) *</label>
+                    <input type="number" id="puntaje" min="0" max="100" placeholder="Ej: 87" />
+                    <span class="error-msg" id="err-puntaje">Ingrese un puntaje entre 0 y 100</span>
+                </div>
+
+                <div class="form-grupo full">
+                    <label for="descripcion">Descripción *</label>
+                    <textarea id="descripcion" rows="3" placeholder="Describa brevemente el proyecto..."></textarea>
+                    <span class="error-msg" id="err-descripcion">Campo obligatorio</span>
+                </div>
+
+            </div>
+            <div class="botones">
+                <button class="btn btn-primario" onclick="agregarProyecto()">✅ Registrar proyecto</button>
+                <button class="btn btn-gris" onclick="limpiarFormulario()">🗑️ Limpiar</button>
+            </div>
+        </section>
+
+        <!-- ===== TABLA ===== -->
+        <section class="seccion" id="proyectos">
+            <h2>📋 Proyectos registrados</h2>
+
+            <div class="filtros">
+                <div class="form-grupo">
+                    <label for="buscar">🔍 Buscar por nombre</label>
+                    <input type="text" id="buscar" placeholder="Nombre del proyecto..." oninput="filtrar()" />
+                </div>
+                <div class="form-grupo">
+                    <label for="filtro-esp">Especialidad</label>
+                    <select id="filtro-esp" onchange="filtrar()">
+                        <option value="">Todas</option>
+                        <option>Informática</option>
+                        <option>Electrónica</option>
+                        <option>Mecánica</option>
+                        <option>Agropecuaria</option>
+                        <option>Construcción</option>
+                        <option>Turismo</option>
+                    </select>
+                </div>
+                <div class="form-grupo">
+                    <label for="filtro-cat">Categoría</label>
+                    <select id="filtro-cat" onchange="filtrar()">
+                        <option value="">Todas</option>
+                        <option>Tecnología</option>
+                        <option>Ciencias</option>
+                        <option>Arte y Diseño</option>
+                        <option>Medio Ambiente</option>
+                        <option>Innovación Social</option>
+                    </select>
+                </div>
+                <div>
+                    <button class="btn btn-gris" onclick="limpiarFiltros()">↺ Limpiar filtros</button>
+                </div>
+            </div>
+
+            <div class="tabla-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Proyecto</th>
+                            <th>Especialidad</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th>Puntaje</th>
+                            <th>Clasificación</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr>
+                            <td colspan="9" class="sin-proyectos">No hay proyectos registrados aún.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modal-overlay" onclick="cerrarModal(event)">
+        <div class="modal" id="modal">
+            <button class="modal-cerrar" onclick="cerrarModalBtn()">✕</button>
+            <h3 id="modal-titulo">Detalle del proyecto</h3>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <span>ExpoTécnica Digital 2026</span> — Sistema de control de proyectos estudiantiles
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
